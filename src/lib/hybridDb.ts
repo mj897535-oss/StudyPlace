@@ -28,6 +28,25 @@ fallbackUsers.set("rohan.verma1502@elitestudyzone.in", {
   fitfaatSyncedAt: new Date("2026-12-09T14:53:00.000Z"),
 });
 
+fallbackUsers.set("dummy.allday17@elitestudyzone.in", {
+  name: "Dummy Test All Day",
+  email: "dummy.allday17@elitestudyzone.in",
+  passwordHash: bcrypt.hashSync("Study@123", 10),
+  phone: "9876541717",
+  role: "student",
+  emailVerified: true,
+  authProvider: "email",
+  allottedHours: 15,
+  usedHours: 0,
+  deskNumber: "seat-05",
+  lockerNumber: "",
+  biometricPin: "171705",
+  hasPaidRegistrationFee: true,
+  membershipTier: "monthly",
+  fitfaatUserId: "617431",
+  fitfaatSyncedAt: new Date("2026-12-17T10:44:00.000Z"),
+});
+
 const fallbackPasses: Map<string, Partial<IHourlyMagicPass>> = new Map();
 
 export async function deleteUsersByPatterns(patterns: string[]) {

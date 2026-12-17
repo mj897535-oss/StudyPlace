@@ -13,11 +13,18 @@ export const dynamic = "force-dynamic";
 
 function extractFitFaatCodeEssl(rawQr: string): string | null {
   const trimmed = (rawQr || "").trim();
-  const urlMatch = trimmed.match(/QR_(GU\d+)/i);
+  const urlMatch = trimmed.match(/QR_([A-Z0-9]+?)(?:_v\d+)?(?:\.(?:png|jpg|jpeg|webp))?(?:[?#]|$)/i);
   if (urlMatch) return urlMatch[1].toUpperCase();
-  const directMatch = trimmed.match(/^(GU\d+)$/i);
+  const directMatch = trimmed.match(/^((?:GU\d+)|(?:\d+[A-Z]+\d*))$/i);
   if (directMatch) return directMatch[1].toUpperCase();
   return null;
+}
+
+function fitfaatCodeVariants(code: string): string[] {
+  const upper = code.trim().toUpperCase();
+  const digits = upper.match(/\d+/)?.[0];
+  if (!digits) return [upper];
+  return Array.from(new Set([upper, `${digits}LIB`, `GU${digits}`, digits]));
 }
 
 async function verifyCustomerPass(rawQr: string) {
@@ -99,7 +106,7 @@ async function verifyCustomerPass(rawQr: string) {
         bookingRef: TEST_101_PASS.bookingRef,
         seatLabel: TEST_101_PASS.seatLabel,
         windowLabel: "24/7 Open Testing (Valid Until Disbanded)",
-        message: "Door Unlocked for Test 101 (Seat no 3 • Valid 24/7 Until Disbanded)",
+        message: `Door Unlocked for ${TEST_101_PASS.name} (${TEST_101_PASS.seatLabel} • Valid 24/7 Until Disbanded)`,
       },
     };
   }
@@ -137,10 +144,18 @@ async function verifyCustomerPass(rawQr: string) {
   let matchedViaFitFaatCode = false;
 
   const mongoOk = await isMongoAvailable();
+  const fitfaatVariants = fitfaatCode ? fitfaatCodeVariants(fitfaatCode) : [];
   if (mongoOk) {
     const doc = bookingRef
       ? await Booking.findOne({ bookingRef }).lean()
-      : await Booking.findOne({ fitfaatCodeEssl: fitfaatCode, status: "confirmed" }).sort({ createdAt: -1 }).lean();
+      : await Booking.findOne({
+          status: "confirmed",
+          $or: fitfaatVariants.map((v) => ({
+            fitfaatCodeEssl: { $regex: new RegExp(`^${v}$`, "i") },
+          })),
+        })
+          .sort({ createdAt: -1 })
+          .lean();
     if (doc) {
       matchedViaFitFaatCode = !bookingRef && Boolean(fitfaatCode);
       matchedBooking = {
@@ -165,7 +180,7 @@ async function verifyCustomerPass(rawQr: string) {
     const reqMatch = BookingEngine.getAllRequests().find((r: any) =>
       bookingRef
         ? r.requestNumber === bookingRef || r.id === bookingRef
-        : (r.fitfaatCodeEssl || "").toUpperCase() === fitfaatCode && r.status === "approved"
+        : fitfaatVariants.includes((r.fitfaatCodeEssl || "").trim().toUpperCase()) && r.status === "approved"
     ) as any;
     if (reqMatch) {
       matchedViaFitFaatCode = !bookingRef && Boolean(fitfaatCode);

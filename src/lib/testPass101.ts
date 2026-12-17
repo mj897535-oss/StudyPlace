@@ -2,17 +2,17 @@ import { isMongoAvailable } from "@/lib/hybridDb";
 import { AdminSettings } from "@/models/AdminSettings";
 
 export const TEST_101_PASS = {
-  name: "Test 101",
-  email: "test101@elitestudyzone.in",
-  phone: "9876500101",
-  bookingRef: "TEST-101",
+  name: "Dummy Test All Day",
+  email: "dummy.allday17@elitestudyzone.in",
+  phone: "9876541717",
+  bookingRef: "ESZ-DUMMY-101",
   accessCode: "TEST101",
-  fitfaatUserId: "609029",
-  fitfaatGymUserId: "649258",
-  codeEssl: "GU649258",
-  qrUrl: "https://www.fitfaat.com/Upload/CodeESSLQRCode/QR_GU649258_v2.png",
-  seatId: "seat-03",
-  seatLabel: "Workstation 03 (Seat no 3)",
+  fitfaatUserId: "617431",
+  fitfaatGymUserId: "658121",
+  codeEssl: "658121Lib",
+  qrUrl: "https://www.fitfaat.com/Upload/CodeESSLQRCode/QR_658121Lib_v2.png",
+  seatId: "seat-05",
+  seatLabel: "Workstation 5 (Seat no 5)",
 };
 
 declare global {
@@ -27,10 +27,17 @@ export function matchesTest101Qr(rawQr: string): boolean {
     clean === "TEST101" ||
     clean === "TEST-101" ||
     clean === "TEST 101" ||
+    clean === "DUMMYALLDAY" ||
+    clean === "658121LIB" ||
+    clean === "QR_658121LIB" ||
+    clean.includes("658121") ||
+    clean === "649258LIB" ||
+    clean === "QR_649258LIB" ||
     clean === "GU649258" ||
     clean === "QR_GU649258" ||
-    clean.includes("GU649258") ||
-    clean.startsWith("ESZQR-TEST-101")
+    clean.includes("649258") ||
+    clean.startsWith("ESZQR-TEST-101") ||
+    clean.startsWith("ESZQR-ESZ-DUMMY-101")
   );
 }
 

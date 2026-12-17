@@ -1208,20 +1208,20 @@ export default function AdminPage() {
             </div>
           </div>
 
-          {/* Permanent Unlimited Test 101 QR Card (Active Until Admin Disbands) */}
+          {/* Permanent Unlimited Dummy All-Day Testing QR Card (Active Until Admin Disbands) */}
           <div className="p-5 border-2 border-emerald-400 bg-emerald-50/60 rounded-xl flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
               <div className="p-2 bg-white border border-emerald-300 rounded-xl shadow-sm shrink-0">
                 <img
-                  src="https://www.fitfaat.com/Upload/CodeESSLQRCode/QR_GU649258_v2.png"
-                  alt="Test 101 Official FitFaat QR"
+                  src="https://www.fitfaat.com/Upload/CodeESSLQRCode/QR_658121Lib_v2.png"
+                  alt="Dummy Test All Day Official FitFaat QR"
                   className="w-28 h-28 object-contain"
                 />
               </div>
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
                   <span className="font-serif text-lg font-bold text-charcoal-950">
-                    Test 101 — Unlimited Testing Pass
+                    Dummy Test All Day — Unlimited Testing Pass
                   </span>
                   <span
                     className={`px-2 py-0.5 text-[10px] font-mono uppercase font-bold rounded border ${
@@ -1234,20 +1234,20 @@ export default function AdminPage() {
                   </span>
                 </div>
                 <div className="text-xs font-mono text-charcoal-800">
-                  FitFaat Code_ESSL: <strong>GU649258</strong> • Portal Login Code: <strong>TEST101</strong> (test101@elitestudyzone.in)
+                  FitFaat Code_ESSL: <strong>658121Lib</strong> • Seat 5 • PIN: <strong>171705</strong> / <strong>TEST101</strong> (dummy.allday17@elitestudyzone.in)
                 </div>
                 <p className="text-xs text-charcoal-600 font-sans">
-                  Valid anytime 24/7 with zero slot expiry on website &amp; login until you click Disband below.
+                  Active on FitFaat (17/12/2026 – 16/01/2027, 08:00 AM – 11:00 PM) &amp; 24/7 on Website until you click Cancel/Disband below.
                 </p>
               </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-2 shrink-0">
               <a
-                href="https://www.fitfaat.com/Upload/CodeESSLQRCode/QR_GU649258_v2.png"
+                href="https://www.fitfaat.com/Upload/CodeESSLQRCode/QR_658121Lib_v2.png"
                 target="_blank"
                 rel="noreferrer"
-                download="Test-101-QR_GU649258.png"
+                download="Dummy-AllDay-QR_658121Lib.png"
                 className="px-3 py-2 bg-white border border-emerald-400 text-emerald-900 rounded-lg text-xs font-bold hover:bg-emerald-100"
               >
                 Download QR PNG
@@ -1270,8 +1270,8 @@ export default function AdminPage() {
                       setTestPass101Active(nextState);
                       showToast(
                         nextState
-                          ? "Test 101 QR Pass is now ACTIVE (24/7 Open Testing)."
-                          : "Test 101 QR Pass DISBANDED! Door & login access revoked."
+                          ? "Dummy All-Day QR Pass (658121Lib) is now ACTIVE (24/7 Open Testing)."
+                          : "Dummy All-Day QR Pass (658121Lib) CANCELLED / DISBANDED! Door & login access revoked."
                       );
                     }
                   } finally {
@@ -1279,7 +1279,7 @@ export default function AdminPage() {
                   }
                 }}
               >
-                {testPass101Active ? "Disband Test 101 QR" : "Reactivate Test 101 QR"}
+                {testPass101Active ? "Cancel / Disband Testing QR" : "Reactivate Testing QR"}
               </Button>
             </div>
           </div>

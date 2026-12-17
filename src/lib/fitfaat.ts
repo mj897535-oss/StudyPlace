@@ -492,6 +492,12 @@ export async function syncStudentWithFitFaat(params: SyncStudentParams): Promise
     if (slotRes.data?.Data?.GymUserId) {
       fitfaatGymUserId = String(slotRes.data.Data.GymUserId);
     }
+    if (slotRes.data?.Data?.Code_ESSL) {
+      codeEssl = String(slotRes.data.Data.Code_ESSL).trim();
+    }
+    if (slotRes.data?.Data?.Code_ESSL_QRCodeUrl) {
+      fitfaatQrCodeUrl = String(slotRes.data.Data.Code_ESSL_QRCodeUrl).trim();
+    }
 
     // ------------------------------------------------------------------
     // STEP 3: Fetch official Code_ESSL_QRCodeUrl from User_Get_LibrarySlot_List
